@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>নামাজ ট্র‍্যাকার</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-shell" id="app">
+
+  <!-- ============================================================
+       PAGE 1 : REGISTRATION
+  ============================================================ -->
+  <div class="page active" id="page-register">
+    <div class="auth-header">
+      <div class="crescent-logo">
+        <svg viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="35" cy="35" r="33" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+          <path d="M42 18C32 18 24 26 24 36C24 46 32 54 42 54C37 54 30 49 30 36C30 23 37 18 42 18Z" fill="white" opacity="0.9"/>
+          <circle cx="46" cy="20" r="3" fill="white" opacity="0.7"/>
+        </svg>
+      </div>
+      <h1>একাউন্ট তৈরি করুন</h1>
+      <p>ইমান শক্তিশালী করুন, নিয়মিত থাকুন</p>
+    </div>
+
+    <div class="auth-body">
+      <div id="reg-msg" class="msg-box"></div>
+
+      <div class="form-group">
+        <label>পূর্ণ নাম</label>
+        <div class="input-wrap">
+          <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+          </svg>
+          <input type="text" id="reg-name" placeholder="আপনার পূর্ণ নাম লিখুন">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>ইমেইল</label>
+        <div class="input-wrap">
+          <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+          <input type="email" id="reg-email" placeholder="email@example.com">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>পাসওয়ার্ড</label>
+        <div class="input-wrap">
+          <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+          <input type="password" id="reg-pass" placeholder="কমপক্ষে ৬ অক্ষর">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>পাসওয়ার্ড নিশ্চিত করুন</label>
+        <div class="input-wrap">
+          <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+          <input type="password" id="reg-pass2" placeholder="পুনরায় পাসওয়ার্ড দিন">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>লিঙ্গ নির্বাচন করুন</label>
+        <div class="gender-row">
+          <button class="gender-btn" id="btn-male" onclick="selectGender('male')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M9 9a6 6 0 1 0 0 12A6 6 0 0 0 9 9zm10-7h-4l1.5 1.5-3.5 3.5A8 8 0 1 1 7 13c2 0 3.9.7 5.3 1.9l3.5-3.5L17.5 3H19z"/>
+            </svg>
+            পুরুষ
+          </button>
+          <button class="gender-btn" id="btn-female" onclick="selectGender('female')">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2a6 6 0 1 1 0 12A6 6 0 0 1 12 2zm0 14c1.7 0 3.3.4 4.7 1.1V20H7v-2.9A9 9 0 0 1 12 16zm-1 6v-2h2v2h-2z"/>
+            </svg>
+            মহিলা
+          </button>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="reg-btn" onclick="doRegister()">রেজিস্ট্রেশন করুন</button>
+
+      <div class="auth-link">
+        ইতোমধ্যে একাউন্ট আছে?
+        <a onclick="showPage('page-login')">লগইন করুন</a>
+      </div>
+
+      <!-- Mosque silhouette -->
+      <div class="mosque-bg">
+        <svg viewBox="0 0 420 110" preserveAspectRatio="xMidYMax meet" fill="none">
+          <path d="M0 110L0 70L20 70L20 50L25 50L25 40Q30 30 35 40L35 50L40 50L40 70
+                   L60 70L60 30Q80 5 100 30L100 70L140 70L140 50L145 50L145 40Q150 30 155 40L155 50L160 50L160 70
+                   L180 70L180 20Q210-10 240 20L240 70L260 70L260 50L265 50L265 40Q270 30 275 40L275 50L280 50L280 70
+                   L320 70L320 30Q340 5 360 30L360 70L380 70L380 50L385 50L385 40Q390 30 395 40L395 50L400 50L400 70
+                   L420 70L420 110Z" fill="#2d7a3e"/>
+        </svg>
+      </div>
+    </div>
+  </div><!-- /page-register -->
+
+
+  <!-- ============================================================
+       PAGE 2 : LOGIN
+  ============================================================ -->
+  <div class="page" id="page-login">
+    <div class="auth-header">
+      <div class="crescent-logo">
+        <svg viewBox="0 0 70 70" fill="none">
+          <circle cx="35" cy="35" r="33" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+          <path d="M42 18C32 18 24 26 24 36C24 46 32 54 42 54C37 54 30 49 30 36C30 23 37 18 42 18Z" fill="white" opacity="0.9"/>
+          <circle cx="46" cy="20" r="3" fill="white" opacity="0.7"/>
+        </svg>
+      </div>
+      <h1>স্বাগতম</h1>
+      <p>আপনার আধ্যাত্মিক যাত্রা চালিয়ে যান</p>
+    </div>
+
+    <div class="auth-body">
+      <div id="login-msg" class="msg-box"></div>
+
+      <div class="form-group">
+        <label>ইমেইল</label>
+        <div class="input-wrap">
+          <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+          </svg>
+          <input type="email" id="login-email" placeholder="email@example.com">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>পাসওয়ার্ড</label>
+        <div class="input-wrap">
+          <svg class="icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+          </svg>
+          <input type="password" id="login-pass" placeholder="পাসওয়ার্ড">
+        </div>
+      </div>
+
+      <div class="remember-row">
+        <label class="check-label">
+          <input type="checkbox" id="remember"> মনে রাখুন
+        </label>
+        <a>পাসওয়ার্ড ভুলে গেছেন?</a>
+      </div>
+
+      <button class="btn-primary" id="login-btn" onclick="doLogin()">লগইন করুন</button>
+
+      <div class="auth-link">
+        একাউন্ট নেই?
+        <a onclick="showPage('page-register')">রেজিস্ট্রেশন করুন</a>
+      </div>
+
+      <div class="mosque-bg">
+        <svg viewBox="0 0 420 110" preserveAspectRatio="xMidYMax meet" fill="none">
+          <path d="M0 110L0 70L20 70L20 50L25 50L25 40Q30 30 35 40L35 50L40 50L40 70
+                   L60 70L60 30Q80 5 100 30L100 70L140 70L140 50L145 50L145 40Q150 30 155 40L155 50L160 50L160 70
+                   L180 70L180 20Q210-10 240 20L240 70L260 70L260 50L265 50L265 40Q270 30 275 40L275 50L280 50L280 70
+                   L320 70L320 30Q340 5 360 30L360 70L380 70L380 50L385 50L385 40Q390 30 395 40L395 50L400 50L400 70
+                   L420 70L420 110Z" fill="#2d7a3e"/>
+        </svg>
+      </div>
+    </div>
+  </div><!-- /page-login -->
+
+
+  <!-- ============================================================
+       PAGE 3 : NAMAZ TRACKER
+  ============================================================ -->
+  <div class="page" id="page-namaz">
+    <div class="app-header">
+      <div class="title-area">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M3 21h18M5 21V7l8-4 8 4v14M9 21v-4a1 1 0 011-1h4a1 1 0 011 1v4"/>
+        </svg>
+        NafCare
+      </div>
+      <button class="user-pill" id="user-pill">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+        </svg>
+        <span id="display-name">—</span>
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" style="width:11px;height:11px">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="namaz-content">
+      <!-- Greeting card -->
+      <div class="greeting-card">
+        <div class="left">
+          <h2 id="greeting-name">আস-সালামু আলাইকুম</h2>
+          <p>আপনার দৈনিক নামাজ ট্র‍্যাক করুন</p>
+        </div>
+        <div class="progress-badge">
+          <span class="pct" id="pct-text">০%</span>
+          <span class="pct-label">আজকের অগ্রগতি</span>
+        </div>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+        </div>
+        <div class="progress-label" id="progress-label">০ / ৫ নামাজ আদায় হয়েছে</div>
+      </div>
+
+      <!-- Menstruation banner (only female) -->
+      <div class="mens-banner" id="mens-banner">
+        <div class="mens-banner-top">
+          <span class="label">
+            <svg fill="none" stroke="#d4a017" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10"/><path d="M12 8v4m0 4h.01"/>
+            </svg>
+            মাসিক সাইকেল চলছে?
+          </span>
+          <button class="toggle-switch" id="mens-toggle" onclick="toggleMenstruation()"></button>
+        </div>
+        <div id="days-grid" class="days-grid"></div>
+        <p class="mens-info-text" id="mens-info-text" style="display:none"></p>
+      </div>
+
+      <!-- Prayer list -->
+      <div class="prayer-list" id="prayer-list"></div>
+
+      <!-- Tip -->
+      <div class="tip-card">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+        </svg>
+        ছোট ছোট নিয়মিত পদক্ষেপ আপনাকে আল্লাহর নিকটবর্তী করে। অব্যাহত রাখুন!
+      </div>
+    </div><!-- /namaz-content -->
+
+    <nav class="nav-bar">
+      <button class="nav-item active" onclick="goToPage('namaz')">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21h18M5 21V7l8-4 8 4v14M9 21v-4a1 1 0 011-1h4a1 1 0 011 1v4"/></svg>
+        <span>নামাজ</span>
+      </button>
+      <button class="nav-item" onclick="goToPage('quran')">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span>কুরআন</span>
+      </button>
+      <button class="nav-item" onclick="goToPage('dua')">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        <span>দুআ</span>
+      </button>
+      <button class="nav-item" onclick="goToPage('profile')">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        <span>প্রোফাইল</span>
+      </button>
+    </nav>
+  </div><!-- /page-namaz -->
+
+
+  <!-- ============================================================
+       PAGE 4 : QURAN
+  ============================================================ -->
+  <div class="page" id="page-quran">
+    <div class="app-header">
+      <div class="title-area">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+        </svg>
+        আল-কুরআন
+      </div>
+      <button class="bookmark-btn" title="বুকমার্ক">
+        <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="quran-content">
+      <div class="surah-selector">
+        <div class="selector-group">
+          <label>সূরা</label>
+          <select id="surah-select" onchange="loadSurah()">
+            <option value="1">আল-ফাতিহা (১)</option>
+            <option value="112">আল-ইখলাস (১১২)</option>
+            <option value="113">আল-ফালাক (১১৩)</option>
+            <option value="114">আন-নাস (১১৪)</option>
+          </select>
+        </div>
+        <div class="selector-group" style="max-width:88px">
+          <label>আয়াত</label>
+          <select id="ayah-select" onchange="loadAyah()"></select>
+        </div>
+        <div class="nav-arrows">
+          <button onclick="prevAyah()" title="আগের আয়াত">
+            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <button onclick="nextAyah()" title="পরের আয়াত">
+            <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="ayah-display" id="main-ayah-display"></div>
+      <div class="ayah-list" id="ayah-list"></div>
+    </div>
+
+    <nav class="nav-bar">
+      <button class="nav-item" onclick="goToPage('namaz')">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21h18M5 21V7l8-4 8 4v14M9 21v-4a1 1 0 011-1h4a1 1 0 011 1v4"/></svg>
+        <span>নামাজ</span>
+      </button>
+      <button class="nav-item active">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span>কুরআন</span>
+      </button>
+      <button class="nav-item" onclick="goToPage('dua')">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        <span>দুআ</span>
+      </button>
+      <button class="nav-item" onclick="goToPage('profile')">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        <span>প্রোফাইল</span>
+      </button>
+    </nav>
+  </div><!-- /page-quran -->
+
+
+  <!-- ============================================================
+       PAGE 5 : DUA
+  ============================================================ -->
+  <div class="page" id="page-dua">
+    <div class="app-header">
+      <div class="title-area">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+        </svg>
+        দৈনিক দুআ
+      </div>
+      <button class="bookmark-btn" title="সার্চ">
+        <svg width="15" height="15" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="dua-content">
+      <div class="dua-sidebar" id="dua-sidebar"></div>
+      <div class="dua-list-wrap" id="dua-list"></div>
+    </div>
+
+    <nav class="nav-bar">
+      <button class="nav-item" onclick="goToPage('namaz')">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21h18M5 21V7l8-4 8 4v14M9 21v-4a1 1 0 011-1h4a1 1 0 011 1v4"/></svg>
+        <span>নামাজ</span>
+      </button>
+      <button class="nav-item" onclick="goToPage('quran')">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span>কুরআন</span>
+      </button>
+      <button class="nav-item active">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        <span>দুআ</span>
+      </button>
+      <button class="nav-item" onclick="goToPage('profile')">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        <span>প্রোফাইল</span>
+      </button>
+    </nav>
+  </div><!-- /page-dua -->
+
+
+  <!-- ============================================================
+       PAGE 6 : PROFILE
+  ============================================================ -->
+  <div class="page" id="page-profile">
+    <div class="app-header">
+      <div class="title-area">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+        </svg>
+        প্রোফাইল
+      </div>
+    </div>
+
+    <div class="profile-content">
+      <div class="profile-avatar" id="profile-avatar">A</div>
+      <div class="profile-name"  id="profile-name-disp">—</div>
+      <div class="profile-email" id="profile-email-disp">—</div>
+
+      <div class="stats-row">
+        <div class="stat-box"><div class="num">৮৭%</div><div class="lbl">এই সপ্তাহ</div></div>
+        <div class="stat-box"><div class="num">২৪</div><div class="lbl">ধারাবাহিক দিন</div></div>
+        <div class="stat-box"><div class="num">৩৪৫</div><div class="lbl">মোট নামাজ</div></div>
+      </div>
+
+      <div class="settings-list">
+        <div class="settings-item">
+          <svg class="s-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+          নামাজের সময় নোটিফিকেশন
+          <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </div>
+        <div class="settings-item">
+          <svg class="s-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          আমার অবস্থান
+          <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </div>
+        <div class="settings-item">
+          <svg class="s-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
+          সেটিংস
+          <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </div>
+        <div class="settings-item">
+          <svg class="s-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          সাহায্য ও সাপোর্ট
+          <svg class="chevron" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+
+      <button class="logout-btn" onclick="doLogout()">লগআউট করুন</button>
+    </div>
+
+    <nav class="nav-bar">
+      <button class="nav-item" onclick="goToPage('namaz')">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21h18M5 21V7l8-4 8 4v14M9 21v-4a1 1 0 011-1h4a1 1 0 011 1v4"/></svg>
+        <span>নামাজ</span>
+      </button>
+      <button class="nav-item" onclick="goToPage('quran')">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span>কুরআন</span>
+      </button>
+      <button class="nav-item" onclick="goToPage('dua')">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+        <span>দুআ</span>
+      </button>
+      <button class="nav-item active">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        <span>প্রোফাইল</span>
+      </button>
+    </nav>
+  </div><!-- /page-profile -->
+
+</div><!-- /app-shell -->
+
+<script src="app.js"></script>
+</body>
+</html>
